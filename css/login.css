@@ -1,0 +1,96 @@
+/* =====================================================
+   login.css — Halaman login (split panel)
+   ===================================================== */
+
+#login-page {
+  min-height: 100vh;
+  display: flex;
+  background: var(--color-bg);
+}
+
+#login-brand {
+  flex: 1;
+  background: var(--color-dark);
+  background-image: radial-gradient(circle at 15% 20%, rgba(242,169,59,0.16), transparent 45%),
+                     radial-gradient(circle at 85% 85%, rgba(255,255,255,0.05), transparent 40%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+}
+#login-brand .brand-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 19px;
+  margin-bottom: 28px;
+}
+#login-brand h1 {
+  font-family: var(--font-heading);
+  color: #fff;
+  font-size: 32px;
+  max-width: 420px;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+#login-brand p {
+  color: #AFC4CC;
+  max-width: 380px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.login-clock {
+  margin-top: 44px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--color-accent);
+}
+.login-clock span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: #8FA6AF;
+  margin-top: 2px;
+}
+
+#login-form-panel {
+  width: 440px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: var(--color-surface);
+}
+.login-box { width: 100%; max-width: 320px; }
+.login-box h2 { font-size: 21px; margin-bottom: 6px; }
+.login-box .login-box__subtitle {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  margin-bottom: 26px;
+}
+.login-box .btn { margin-top: 6px; }
+
+.login-demo {
+  margin-top: 26px;
+  padding: 12px 14px;
+  background: var(--color-neutral-bg);
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+.login-demo strong { color: var(--color-text); }
+
+@media (max-width: 860px) {
+  #login-brand { display: none; }
+  #login-form-panel { width: 100%; }
+}
