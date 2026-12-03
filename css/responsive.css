@@ -1,0 +1,583 @@
+/* =================================================================
+   responsive.css — Full Responsive Layout System
+   Enterprise HRIS — PT Nusantara Digital Prima
+   Breakpoints: 1200 | 992 | 768 | 576 | 400
+   ================================================================= */
+
+/* ---- Sidebar Overlay (mobile drawer backdrop) ---- */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 39;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transition: opacity 0.25s ease;
+}
+
+#app-shell.sidebar-open .sidebar-overlay {
+  display: block;
+}
+
+/* ---- Topbar — ensure user-info visible on all screens ---- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.topbar__user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.topbar__user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-slate-900);
+  white-space: nowrap;
+}
+
+.topbar__user-role {
+  font-size: 11.5px;
+  color: var(--color-slate-500);
+  white-space: nowrap;
+}
+
+.topbar__user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-primary-600);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ---- Main content — left margin for open sidebar ---- */
+#main-content {
+  min-width: 0;
+  flex: 1;
+}
+
+/* ---- Table responsive scroll base ---- */
+.table-wrap,
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+}
+
+/* ---- Ticket card top — allow wrapping ---- */
+.ticket-card__top {
+  flex-wrap: wrap;
+}
+
+.ticket-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ---- Modal inner grid ---- */
+.modal-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ---- KPI Banner (lembur HR) ---- */
+.kpi-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.kpi-banner-item {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+}
+
+/* ----------------------------------------------------------------
+   BREAKPOINT — 1200px: Tablet Landscape
+   ---------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .kpi-grid, .grid-kpi {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .kpi-banner {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .filter-bar-corp .form-group-corp {
+    min-width: 130px;
+  }
+}
+
+/* ----------------------------------------------------------------
+   BREAKPOINT — 992px: Tablet (sidebar slides out)
+   ---------------------------------------------------------------- */
+@media (max-width: 992px) {
+  /* Topbar subtitle hidden to save space */
+  .topbar__heading p {
+    display: none;
+  }
+
+  .topbar__heading h1 {
+    font-size: 15px;
+  }
+
+  /* KPI 3-col at 992 → ensure no overflow */
+  .kpi-grid, .grid-kpi {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .kpi-banner {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Form 1-col */
+  .form-card-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Modal grid */
+  .modal-grid-2col {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Page container */
+  .page-container {
+    padding: 20px 18px 36px !important;
+  }
+
+  /* Clock box compact */
+  .topbar__clock-box {
+    font-size: 12.5px;
+    padding: 5px 12px;
+  }
+}
+
+/* ----------------------------------------------------------------
+   BREAKPOINT — 768px: Tablet Portrait
+   ---------------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* Page */
+  .page-container {
+    padding: 18px 14px 32px !important;
+  }
+
+  /* KPI → 2 columns */
+  .kpi-grid, .grid-kpi {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .kpi-banner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Topbar */
+  .topbar__heading h1 {
+    font-size: 14px;
+  }
+
+  .topbar__date-badge {
+    display: none !important;
+  }
+
+  /* Card header stacks on small cards */
+  .card__header,
+  .card-enterprise__header {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+
+  /* Toolbar stacks */
+  .toolbar-corp {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box-corp {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .filter-pills-corp {
+    flex-wrap: wrap;
+  }
+
+  /* Filter bar stacks */
+  .filter-bar-corp {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .filter-bar-corp .form-group-corp {
+    min-width: 100%;
+  }
+
+  .filter-bar-corp .action-buttons {
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+
+  /* Tab nav — horizontal scroll */
+  .tab-nav,
+  .tabs-corp {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+
+  .tab-nav::-webkit-scrollbar,
+  .tabs-corp::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Form rows stack */
+  .form-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .modal-grid-2col {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Terminal card */
+  .terminal-card {
+    flex-direction: column;
+    padding: 20px 18px;
+  }
+
+  .terminal-clock {
+    font-size: 36px;
+  }
+
+  .terminal-controls {
+    min-width: 100%;
+    width: 100%;
+  }
+
+  /* Monitoring/live data toolbar */
+  .monitoring-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .search-input-wrapper {
+    max-width: 100% !important;
+  }
+
+  .status-filter-pills {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Live indicator */
+  .live-indicator {
+    align-self: flex-start;
+  }
+
+  /* Ticket cards */
+  .ticket-card__top {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ticket-card__meta {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Quota card */
+  .leave-quota-card,
+  .leave-quota-banner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .leave-quota-badges,
+  .leave-quota-metrics {
+    width: 100%;
+    flex-wrap: wrap !important;
+  }
+
+  /* Stepper wraps */
+  .presence-stepper {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stepper-line {
+    display: none;
+  }
+
+  /* Alert wraps */
+  .alert,
+  .alert-corp {
+    flex-wrap: wrap;
+  }
+
+  /* User cell in tables */
+  .user-cell {
+    flex-wrap: nowrap;
+  }
+
+  .user-cell__sub {
+    display: none;
+  }
+
+  /* Card header action buttons stack */
+  .card-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+}
+
+/* ----------------------------------------------------------------
+   BREAKPOINT — 576px: Mobile
+   ---------------------------------------------------------------- */
+@media (max-width: 576px) {
+  /* Page */
+  .page-container {
+    padding: 14px 12px 28px !important;
+  }
+
+  /* Topbar compact */
+  .topbar {
+    padding: 0 12px !important;
+    height: 56px !important;
+  }
+
+  .topbar__heading h1 {
+    font-size: 13.5px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 160px;
+  }
+
+  .topbar__clock-box {
+    font-size: 12px !important;
+    padding: 4px 10px !important;
+  }
+
+  /* KPI → still 2-col on mobile (comfortable) */
+  .kpi-grid, .grid-kpi {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .kpi-card {
+    padding: 14px 14px !important;
+  }
+
+  .kpi-card__val, .kpi-card__value {
+    font-size: 22px !important;
+  }
+
+  .kpi-card__label {
+    font-size: 10.5px !important;
+  }
+
+  .kpi-banner {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Cards */
+  .card, .card-enterprise {
+    padding: 16px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .card__header,
+  .card-enterprise__header {
+    margin: -16px -16px 14px -16px !important;
+    padding: 12px 16px !important;
+  }
+
+  /* Buttons compact */
+  .btn, .btn-corp {
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+  }
+
+  /* Filter bar */
+  .filter-bar-corp {
+    padding: 12px 14px;
+  }
+
+  /* Terminal */
+  .terminal-card {
+    padding: 16px 14px;
+  }
+
+  .terminal-clock {
+    font-size: 30px;
+  }
+
+  /* Quota pills */
+  .leave-quota-pill,
+  .quota-box {
+    min-width: calc(50% - 8px) !important;
+    flex: 1;
+  }
+
+  /* Tab items smaller */
+  .tab-nav__item,
+  .tab-corp-item {
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+  }
+
+  /* Info box */
+  .info-box {
+    padding: 14px !important;
+  }
+
+  /* Table — negative margin to bleed to edges */
+  .table-wrap,
+  .table-responsive {
+    margin-left: -12px;
+    margin-right: -12px;
+    border-radius: 0;
+  }
+
+  /* Alert compact */
+  .alert, .alert-corp {
+    padding: 10px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  /* Stepper — vertical on mobile */
+  .presence-stepper {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Terminal mode select wrap */
+  .terminal-mode-select {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Page sub-heading in content */
+  .page-heading-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* Memo widget */
+  .memo-widget {
+    padding: 12px 14px;
+  }
+
+  /* Toolbar compact */
+  .toolbar-corp {
+    gap: 8px;
+  }
+
+  /* Sidebar footer user meta — truncate */
+  .sidebar__user-meta h4 {
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 110px;
+  }
+}
+
+/* ----------------------------------------------------------------
+   BREAKPOINT — 400px: Very Small Phones (iPhone SE, Galaxy A03)
+   ---------------------------------------------------------------- */
+@media (max-width: 400px) {
+  /* KPI → single column */
+  .kpi-grid, .grid-kpi {
+    grid-template-columns: 1fr !important;
+  }
+
+  .kpi-banner {
+    grid-template-columns: 1fr;
+  }
+
+  /* Quota full-width */
+  .leave-quota-pill,
+  .quota-box {
+    min-width: 100% !important;
+  }
+
+  /* Topbar date hidden already, clock tiny */
+  .topbar__clock-box {
+    display: none !important;
+  }
+
+  /* Topbar heading max-width relax */
+  .topbar__heading h1 {
+    max-width: 180px;
+  }
+
+  /* Page */
+  .page-container {
+    padding: 12px 10px 24px !important;
+  }
+
+  /* Cards inner padding reduce */
+  .card, .card-enterprise {
+    padding: 14px !important;
+  }
+}
+
+/* ----------------------------------------------------------------
+   PRINT — override for all print pages
+   ---------------------------------------------------------------- */
+@media print {
+  .sidebar,
+  .topbar,
+  .topbar__toggle,
+  .sidebar-overlay,
+  .btn,
+  .filter-bar-corp,
+  .toolbar-corp,
+  .tab-nav,
+  .tabs-corp,
+  .no-print {
+    display: none !important;
+  }
+
+  #main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .page-container {
+    padding: 0 !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+  }
+}

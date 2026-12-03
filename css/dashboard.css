@@ -1,172 +1,478 @@
 /* =====================================================
-   dashboard.css — Komponen khusus dashboard HR & Karyawan
+   dashboard.css — Komponen Khusus Presensi, Cuti, Lembur, HRIS
    ===================================================== */
 
-/* --- Kartu presensi besar (halaman karyawan) --- */
-#presensi-card {
-  background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-dark-light) 100%);
-  border-radius: var(--radius-md);
-  color: #fff;
-  padding: 26px 28px;
+/* Attendance Terminal Card (Karyawan) */
+.terminal-card {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  border: 1px solid #334155;
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  color: #FFFFFF;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.terminal-card::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.terminal-meta {
+  position: relative;
+  z-index: 2;
+}
+
+.terminal-clock {
+  font-family: var(--font-mono);
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.terminal-date {
+  color: #94A3B8;
+  font-size: 13.5px;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.terminal-status-row {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   flex-wrap: wrap;
 }
-#presensi-card .presensi-card__clock {
-  font-family: var(--font-heading);
-  font-size: 40px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+
+.terminal-controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 280px;
 }
-#presensi-card .presensi-card__date {
-  color: #AFC4CC;
-  font-size: 13px;
-  margin-top: 2px;
+
+.terminal-form-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
 }
-#presensi-card .presensi-card__status {
-  margin-top: 14px;
+
+.terminal-mode-select {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
 }
-#presensi-card .presensi-card__actions {
+
+.terminal-mode-select label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: #CBD5E1;
+}
+
+.terminal-actions-group {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
 }
-#presensi-card .presensi-card__actions .btn { min-width: 150px; }
 
-.presensi-timeline {
+/* Stepper Timeline */
+.presence-stepper {
   display: flex;
   align-items: center;
+  margin-top: 20px;
   gap: 0;
-  margin-top: 18px;
-  flex-wrap: wrap;
 }
-.presensi-timeline__step {
+
+.stepper-step {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: var(--color-text-muted);
-  padding-right: 16px;
-}
-.presensi-timeline__dot {
-  width: 9px; height: 9px; border-radius: 50%;
-  background: var(--color-border);
-  flex-shrink: 0;
-}
-.presensi-timeline__step.is-done .presensi-timeline__dot { background: var(--color-success); }
-.presensi-timeline__step.is-done { color: var(--color-text); }
-.presensi-timeline__line {
-  width: 30px; height: 1px; background: var(--color-border); margin-right: 16px;
+  color: #64748B;
 }
 
-/* --- Live monitoring (HR) --- */
-#live-monitoring .card__header .live-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
-  color: var(--color-success);
+.stepper-step.is-done {
+  color: #E2E8F0;
   font-weight: 600;
 }
-.live-indicator__dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--color-success);
-  animation: pulseLive 1.6s infinite;
-}
-@keyframes pulseLive {
-  0% { box-shadow: 0 0 0 0 rgba(46,158,109,0.45); }
-  70% { box-shadow: 0 0 0 7px rgba(46,158,109,0); }
-  100% { box-shadow: 0 0 0 0 rgba(46,158,109,0); }
-}
-#live-monitoring-updated {
-  font-size: 11px;
-  color: var(--color-text-muted);
+
+.stepper-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #334155;
+  border: 2px solid #475569;
 }
 
-/* --- Filter bar (rekap & cuti) --- */
-.filter-bar {
-  background: var(--color-surface);
+.stepper-step.is-done .stepper-dot {
+  background: #10B981;
+  border-color: #A7F3D0;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+.stepper-line {
+  width: 36px;
+  height: 2px;
+  background: #334155;
+  margin: 0 12px;
+}
+
+.stepper-line.is-done {
+  background: #10B981;
+}
+
+/* Internal Company Announcement Widget */
+.memo-widget {
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-left: 4px solid #2563EB;
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+}
+
+.memo-widget__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.memo-widget__badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #1E40AF;
+  background: #DBEAFE;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+}
+
+.memo-widget__title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1E3A8A;
+  margin: 0;
+}
+
+.memo-widget__body {
+  font-size: 12.5px;
+  color: #334155;
+  margin: 0;
+}
+
+/* Quota Leave Card */
+.leave-quota-banner {
+  background: #FFFFFF;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 16px 18px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.leave-quota-metrics {
+  display: flex;
+  gap: 14px;
+}
+
+.quota-box {
+  background: var(--color-slate-50);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  text-align: center;
+  min-width: 90px;
+}
+
+.quota-box strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-slate-900);
+  line-height: 1.1;
+}
+
+.quota-box span {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-slate-500);
+}
+
+/* Request Cards (Cuti & Lembur) */
+.ticket-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  background: #FFFFFF;
+  transition: all 0.15s ease;
+}
+
+.ticket-card:hover {
+  border-color: var(--color-slate-300);
+  box-shadow: var(--shadow-card);
+}
+
+.ticket-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ticket-card__code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--color-slate-100);
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  color: var(--color-slate-700);
+}
+
+.ticket-card__date {
+  font-size: 12.5px;
+  color: var(--color-slate-600);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticket-card__desc {
+  background: var(--color-slate-50);
+  border-left: 3px solid var(--color-primary-600);
+  padding: 10px 14px;
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  font-size: 12.5px;
+  color: var(--color-slate-700);
+}
+
+.ticket-card__note {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  color: #92400E;
+}
+
+/* Toolbar & Filters */
+.toolbar-corp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.search-box-corp {
+  position: relative;
+  flex: 1;
+  max-width: 320px;
+}
+
+.search-box-corp svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-slate-400);
+  pointer-events: none;
+}
+
+.search-box-corp input {
+  padding-left: 38px;
+}
+
+.filter-pills-corp {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-pill-btn {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  background: #FFFFFF;
+  color: var(--color-slate-600);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-pill-btn:hover {
+  background: var(--color-slate-100);
+  color: var(--color-slate-900);
+}
+
+.filter-pill-btn.is-active {
+  background: var(--color-slate-900);
+  border-color: var(--color-slate-900);
+  color: #FFFFFF;
+}
+
+/* Standard Corporate Filter Bar */
+.filter-bar-corp {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
   display: flex;
   align-items: flex-end;
   gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
-.filter-bar .form-group { margin-bottom: 0; min-width: 160px; }
 
-/* --- Tab status cuti --- */
-.tab-nav {
+.filter-bar-corp .form-group-corp {
+  margin-bottom: 0;
+  min-width: 150px;
+}
+
+.filter-bar-corp .action-buttons {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Nav Tabs */
+.tabs-corp {
   display: flex;
   gap: 4px;
   border-bottom: 1px solid var(--color-border);
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+  overflow-x: auto;
 }
-.tab-nav__item {
-  padding: 10px 16px;
+
+.tab-corp-item {
+  padding: 10px 18px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: var(--color-slate-500);
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  white-space: nowrap;
 }
-.tab-nav__item.is-active {
-  color: var(--color-dark);
-  border-bottom-color: var(--color-accent);
+
+.tab-corp-item:hover {
+  color: var(--color-primary-600);
 }
-.tab-nav__item .count {
-  display: inline-block;
-  margin-left: 5px;
-  background: var(--color-neutral-bg);
-  color: var(--color-text-muted);
-  border-radius: 999px;
-  padding: 1px 7px;
+
+.tab-corp-item.is-active {
+  color: var(--color-primary-700);
+  border-bottom-color: var(--color-primary-700);
+}
+
+.tab-corp-item .count-badge {
+  background: var(--color-slate-100);
+  color: var(--color-slate-600);
   font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
 }
 
-/* --- Kartu riwayat cuti karyawan --- */
-.cuti-item {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 16px 18px;
-  margin-bottom: 12px;
-}
-.cuti-item__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
-.cuti-item__jenis { font-weight: 600; font-size: 14px; }
-.cuti-item__kode { font-size: 11.5px; color: var(--color-text-muted); font-family: monospace; }
-.cuti-item__tanggal { font-size: 12.5px; color: var(--color-text-muted); margin-bottom: 8px; }
-.cuti-item__alasan { font-size: 13px; color: var(--color-text); }
-.cuti-item__catatan {
-  margin-top: 10px;
-  padding: 10px 12px;
-  background: var(--color-neutral-bg);
-  border-radius: var(--radius-sm);
-  font-size: 12.5px;
+.tab-corp-item.is-active .count-badge {
+  background: #DBEAFE;
+  color: #1D4ED8;
 }
 
-/* --- Aksi approve/reject HR --- */
-.approval-actions { display: flex; gap: 8px; }
+@media (max-width: 768px) {
+  .terminal-card { padding: 20px; flex-direction: column; }
+  .terminal-clock { font-size: 32px; }
+  .terminal-controls { min-width: 100%; width: 100%; }
 
-/* --- Kartu form 2 kolom (form cuti karyawan) --- */
-.form-card-layout {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 20px;
-  align-items: start;
+  /* Ticket cards on mobile */
+  .ticket-card__top { flex-direction: column; gap: 8px; }
+  .ticket-card { padding: 14px 16px; }
+
+  /* Filter toolbar */
+  .toolbar-corp { flex-direction: column; align-items: stretch; gap: 8px; }
+  .search-box-corp { max-width: 100%; }
+
+  /* Quota banner */
+  .leave-quota-banner { flex-direction: column; align-items: flex-start; }
+  .leave-quota-metrics { flex-wrap: wrap; gap: 10px; width: 100%; }
+  .quota-box { flex: 1; min-width: calc(50% - 10px); }
+
+  /* Filter pills corp */
+  .filter-pills-corp { flex-wrap: wrap; }
 }
-@media (max-width: 900px) {
-  .form-card-layout { grid-template-columns: 1fr; }
+
+@media (max-width: 576px) {
+  /* Terminal */
+  .terminal-card { padding: 16px 14px; }
+  .terminal-clock { font-size: 28px; }
+  .terminal-form-box { padding: 12px 14px; }
+
+  /* Actions compact */
+  .terminal-actions-group { flex-direction: column; gap: 8px; }
+  .terminal-actions-group .btn,
+  .terminal-actions-group .btn-corp { width: 100%; justify-content: center; }
+
+  /* Stepper on mobile */
+  .presence-stepper { flex-wrap: wrap; gap: 6px; }
+  .stepper-line { width: 20px; }
+
+  /* Memo widget */
+  .memo-widget__header { flex-direction: column; align-items: flex-start; gap: 6px; }
+
+  /* Quota boxes full row */
+  .quota-box { min-width: 100%; }
+
+  /* Tabs on mobile */
+  .tabs-corp { gap: 2px; }
+  .tab-corp-item { padding: 8px 10px; font-size: 12px; }
+
+  /* Ticket meta wraps */
+  .ticket-card__meta { flex-direction: column; gap: 4px; }
+  .ticket-card__date { font-size: 12px; }
+  .ticket-card__desc { font-size: 12px; padding: 8px 12px; }
+
+  /* Filter bar corp on mobile */
+  .filter-bar-corp { padding: 12px; }
+  .filter-bar-corp .form-group-corp { min-width: 100%; }
+  .filter-bar-corp .action-buttons { margin-left: 0; flex-wrap: wrap; }
 }
-.info-box {
-  background: var(--color-info-bg);
-  border-radius: var(--radius-md);
-  padding: 16px 18px;
-  font-size: 12.5px;
-  color: #34588F;
-  line-height: 1.7;
-}
-.info-box h4 { color: #2A4670; font-size: 13px; margin-bottom: 8px; }
